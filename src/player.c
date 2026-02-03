@@ -32,20 +32,6 @@ void UpdatePlayer(Player *player)
     extern int map[20][20];
     float delta = GetFrameTime();
     float moveSpeed = player->speed * delta * 60;
-    // if (IsKeyDown(KEY_W))
-    // {
-    //     Vector2 newPos = player->position;
-    //     newPos.x += player->direction.x * moveSpeed;
-    //     newPos.y += player->direction.y * moveSpeed;
-
-    //     int mapX = (int)(newPos.x / 30);
-    //     int mapY = (int)(newPos.y / 30);
-
-    //     if (!IsWall(mapX, mapY))
-    //     {
-    //         player->position = newPos;
-    //     }
-    // }
     if (IsKeyDown(KEY_W))
 {
     float desiredMoveX = player->direction.x * moveSpeed;

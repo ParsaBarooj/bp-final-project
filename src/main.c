@@ -2,18 +2,24 @@
 #include "map.h"
 #include "player.h"
 #include "raycaster.h"
-
+#include <stdio.h>
 typedef enum
 {
     VIEW_2D,
     VIEW_3D,
 } ViewModes;
 
+typedef enum
+{
+    PLAY,
+    EDIT,
+} GameState;
 int main(void)
 {
     InitWindow(600, 600, "game project");
 
-    ViewModes currentView = VIEW_3D;
+    ViewModes currentView = VIEW_2D;
+    GameState currentState = PLAY;
 
     SetTargetFPS(60);
 
@@ -26,23 +32,46 @@ int main(void)
         {
             currentView = (currentView == VIEW_2D) ? VIEW_3D : VIEW_2D;
         }
-        
+        if (IsKeyPressed(KEY_U))
+        {
+            currentState = (currentState == PLAY) ? EDIT : PLAY;
+        }
+        if (IsKeyPressed(KEY_T))
+        {
+            SaveMapBinary("map.bin");
+        }
+        if (IsKeyPressed(KEY_L))
+        {
+            LoadMapBinary("map.bin");
+        }
+
         UpdatePlayer(&player1);
         BeginDrawing();
-        
+
         ClearBackground(BLACK);
-        if (currentView == VIEW_2D)
+
+        if (currentState == PLAY)
         {
-            
-            DrawSimpleMap();
-            
-            DrawPlayer(&player1);
-            
+
+            if (currentView == VIEW_2D)
+            {
+
+                DrawSimpleMap();
+
+                DrawPlayer(&player1);
+            }
+            else
+            {
+                Render3DView(&player1);
+                DrawMinimap(&player1);
+            }
         }
         else
         {
-            Render3DView(&player1);
+            DrawEditMap();
+            HandleMapEditing();
         }
+
         EndDrawing();
     }
 
